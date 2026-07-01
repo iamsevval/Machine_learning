@@ -1,95 +1,106 @@
-# Diyabet Tahmini & KMeans Kümeleme Projeleri
+# Diabetes Prediction & KMeans Clustering Projects
 
-## 1. Diyabet Tahmini – Karar Ağacı Sınıflandırıcı
+## 1. Diabetes Prediction – Decision Tree Classifier
 
-Bu proje, seçilen medikal özelliklere dayanarak diyabeti tahmin etmek için **Decision Tree Classifier** kullanır.
+This project uses a **Decision Tree Classifier** to predict diabetes based on selected medical features.
 
-### Veri Seti
-- **Dosya:** `diabetes.csv`  
-- **Özellikler:** `Glucose`, `Insulin`, `BMI`, `Age`  
-- **Hedef:** `Outcome` (0 = Sağlam, 1 = Diyabetli)
+### Dataset
 
-### Adımlar
+- **File:** `diabetes.csv`  
+- **Features:** `Glucose`, `Insulin`, `BMI`, `Age`  
+- **Target:** `Outcome` (0 = Healthy, 1 = Diabetic)
 
-#### 1. Veri Ön İşleme
-- Kategorik değerler (`Yes`/`No`) sayısal değerlere (1/0) dönüştürülür.  
-- Seçilen özellikler: `Glucose`, `Insulin`, `BMI`, `Age`  
-- Hedef değişken: `Outcome`
+### Steps
 
-#### 2. Eğitim ve Test Verisinin Ayrılması
-- Veri seti %50 eğitim ve %50 test olarak ayrılır (`train_test_split`, `random_state=42`)
+#### 1. Data Preprocessing
 
-#### 3. Model Eğitimi
-- Decision Tree Classifier, `max_depth=100` parametresi ile oluşturulur  
-- Model eğitim verisi üzerinde eğitilir
+- Categorical values (`Yes`/`No`) are converted to numeric values (1/0).  
+- Selected features: `Glucose`, `Insulin`, `BMI`, `Age`  
+- Target variable: `Outcome`
 
-#### 4. Görselleştirme
-- Karar ağacı `matplotlib` ile çizilir  
-- Düğümler özellik ve sınıf isimleri ile etiketlenir:
-  - `0`: Sağlam (Healthy)  
-  - `1`: Diyabetli (Diabetic)
+#### 2. Splitting Training and Test Data
 
-#### 5. Değerlendirme
-- **Doğruluk (Accuracy):** %71  
-- **Karışıklık Matrisi (Confusion Matrix):**
+- The dataset is split into 50% training and 50% test (`train_test_split`, `random_state=42`)
+
+#### 3. Model Training
+
+- A Decision Tree Classifier is created with the parameter `max_depth=100`  
+- The model is trained on the training data
+
+#### 4. Visualization
+
+- The decision tree is plotted with `matplotlib`  
+- Nodes are labeled with feature and class names:
+  - `0`: Healthy  
+  - `1`: Diabetic
+
+#### 5. Evaluation
+
+- **Accuracy:** 71%  
+- **Confusion Matrix:**
 - [[197 54]
 [ 57 76]]
-- **F1 Skoru:** 0.578  
-- **Classification Report:** Her sınıf için precision, recall ve F1 skoru
+- **F1 Score:** 0.578  
+- **Classification Report:** Precision, recall, and F1 score for each class
 
-> **Not:** Model sağlıklı hastaları tahmin etmede oldukça başarılı, ancak diyabetli hastalarda performansı daha düşük. Özellik seçimi ve hiperparametre optimizasyonu ile model performansı artırılabilir.
-![Karar Ağacı](decision_tree_plot.png)
+> **Note:** The model performs quite well at predicting healthy patients, but its performance is lower for diabetic patients. Model performance can be improved through feature selection and hyperparameter optimization.
 
----
-
-## 2. KMeans Kümeleme Örneği
-
-Bu proje, KMeans algoritmasını kullanarak rastgele oluşturulmuş veri kümelerini analiz etmeyi ve görselleştirmeyi amaçlamaktadır.
-
-### Adımlar
-
-#### 1. Veri Oluşturma
-- `make_blobs` fonksiyonu ile 4 merkezli, 560 örnekten oluşan rastgele veri kümesi oluşturulur  
-- `x`: Özellikler, `y`: Gerçek etiketler
-
-#### 2. KMeans Modeli
-- `n_clusters=10` ile KMeans tanımlanır  
-- Model veri üzerinde fit edilir ve her veri noktası bir kümeye atanır (`labels`)
-
-#### 3. Küme Merkezleri
-- `cluster_centers_` ile bulunur ve görselleştirmede kırmızı X ile gösterilir
-
-#### 4. Görselleştirme
-- `matplotlib` ile veri noktaları ve kümeleri renklerle gösterilir  
-- Küme merkezleri vurgulanır ve legend ile açıklanır.
-
-
- ![KMeans Kümeleme](kmeans_plot.png)
+![Decision Tree](decision_tree_plot.png)
 
 ---
 
-## 3. Diyabet Tahmini – Karar Ağacı + Hiperparametre Optimizasyonu
+## 2. KMeans Clustering Example
 
-Bu proje, **Decision Tree Classifier** kullanılarak diyabet tahmini yapılmasını ve model performansını artırmak için **hiperparametre optimizasyonunu** içerir.
+This project aims to analyze and visualize randomly generated data clusters using the KMeans algorithm.
 
-### Ek Adımlar
+### Steps
 
-#### 1. Çapraz Doğrulama (Cross-Validation)
-- 3 katlı çapraz doğrulama ile modelin genel doğruluğu ölçülür
+#### 1. Data Generation
 
-#### 2. Hiperparametre Optimizasyonu (GridSearchCV)
-- `max_depth` için değerler denenir: `[3, 5, 7, None, 15]`  
-- 5 katlı çapraz doğrulama ile en iyi hiperparametre seçilir  
-- En iyi parametre ile model tekrar test edilir ve performans raporlanır
+- A random dataset of 560 samples with 4 centers is generated using the `make_blobs` function  
+- `x`: Features, `y`: True labels
 
+#### 2. KMeans Model
 
-![Karar Ağacı](decision_tree_plot.png)
+- KMeans is defined with `n_clusters=10`  
+- The model is fit on the data and each data point is assigned to a cluster (`labels`)
+
+#### 3. Cluster Centers
+
+- Found via `cluster_centers_` and shown as red X marks in the visualization
+
+#### 4. Visualization
+
+- Data points and clusters are shown in different colors using `matplotlib`  
+- Cluster centers are highlighted and explained with a legend.
+
+![KMeans Clustering](kmeans_plot.png)
 
 ---
 
-## Kullanılan Teknolojiler
+## 3. Diabetes Prediction – Decision Tree + Hyperparameter Optimization
+
+This project involves predicting diabetes using a **Decision Tree Classifier** and includes **hyperparameter optimization** to improve model performance.
+
+### Additional Steps
+
+#### 1. Cross-Validation
+
+- The overall accuracy of the model is measured using 3-fold cross-validation
+
+#### 2. Hyperparameter Optimization (GridSearchCV)
+
+- The following values are tried for `max_depth`: `[3, 5, 7, None, 15]`  
+- The best hyperparameter is selected using 5-fold cross-validation  
+- The model is re-tested with the best parameter and the performance is reported
+
+![Decision Tree](decision_tree_plot.png)
+
+---
+
+## Technologies Used
+
 - Python 3.x  
 - pandas, numpy  
 - scikit-learn  
 - matplotlib, seaborn
-
